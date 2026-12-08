@@ -1,0 +1,1954 @@
+-- VHDL structural description generated from `sipo_bidir_ext`
+--		date : Mon Dec  7 22:07:21 2026
+
+
+-- Entity Declaration
+
+ENTITY sipo_bidir_ext IS
+  PORT (
+  vss : linkage BIT ;	-- vss
+  vdd : linkage BIT ;	-- vdd
+  right : linkage BIT ;	-- right
+  reset : linkage BIT ;	-- reset
+  q : linkage BIT_VECTOR(7 DOWNTO 0) ;	-- q
+  pause : linkage BIT ;	-- pause
+  cycle_restart : linkage BIT ;	-- cycle_restart
+  clk : linkage BIT ;	-- clk
+  a : linkage BIT_VECTOR(7 DOWNTO 0) 	-- a
+  );
+END sipo_bidir_ext;
+
+-- Architecture Declaration
+
+ARCHITECTURE VST OF sipo_bidir_ext IS
+  COMPONENT nxr2_x1
+    port (
+    vss : linkage BIT ;	-- vss
+    vdd : linkage BIT ;	-- vdd
+    nq : linkage BIT ;	-- nq
+    i1 : linkage BIT ;	-- i1
+    i0 : linkage BIT 	-- i0
+    );
+  END COMPONENT;
+
+  COMPONENT nao22_x1
+    port (
+    vss : linkage BIT ;	-- vss
+    vdd : linkage BIT ;	-- vdd
+    nq : linkage BIT ;	-- nq
+    i2 : linkage BIT ;	-- i2
+    i1 : linkage BIT ;	-- i1
+    i0 : linkage BIT 	-- i0
+    );
+  END COMPONENT;
+
+  COMPONENT inv_x4
+    port (
+    vss : linkage BIT ;	-- vss
+    vdd : linkage BIT ;	-- vdd
+    nq : linkage BIT ;	-- nq
+    i : linkage BIT 	-- i
+    );
+  END COMPONENT;
+
+  COMPONENT xr2_x1
+    port (
+    vss : linkage BIT ;	-- vss
+    vdd : linkage BIT ;	-- vdd
+    q : linkage BIT ;	-- q
+    i1 : linkage BIT ;	-- i1
+    i0 : linkage BIT 	-- i0
+    );
+  END COMPONENT;
+
+  COMPONENT nao2o22_x1
+    port (
+    vss : linkage BIT ;	-- vss
+    vdd : linkage BIT ;	-- vdd
+    nq : linkage BIT ;	-- nq
+    i3 : linkage BIT ;	-- i3
+    i2 : linkage BIT ;	-- i2
+    i1 : linkage BIT ;	-- i1
+    i0 : linkage BIT 	-- i0
+    );
+  END COMPONENT;
+
+  COMPONENT oa22_x2
+    port (
+    vss : linkage BIT ;	-- vss
+    vdd : linkage BIT ;	-- vdd
+    q : linkage BIT ;	-- q
+    i2 : linkage BIT ;	-- i2
+    i1 : linkage BIT ;	-- i1
+    i0 : linkage BIT 	-- i0
+    );
+  END COMPONENT;
+
+  COMPONENT noa2a22_x1
+    port (
+    vss : linkage BIT ;	-- vss
+    vdd : linkage BIT ;	-- vdd
+    nq : linkage BIT ;	-- nq
+    i3 : linkage BIT ;	-- i3
+    i2 : linkage BIT ;	-- i2
+    i1 : linkage BIT ;	-- i1
+    i0 : linkage BIT 	-- i0
+    );
+  END COMPONENT;
+
+  COMPONENT noa2a2a23_x1
+    port (
+    vss : linkage BIT ;	-- vss
+    vdd : linkage BIT ;	-- vdd
+    nq : linkage BIT ;	-- nq
+    i5 : linkage BIT ;	-- i5
+    i4 : linkage BIT ;	-- i4
+    i3 : linkage BIT ;	-- i3
+    i2 : linkage BIT ;	-- i2
+    i1 : linkage BIT ;	-- i1
+    i0 : linkage BIT 	-- i0
+    );
+  END COMPONENT;
+
+  COMPONENT an12_x1
+    port (
+    vss : linkage BIT ;	-- vss
+    vdd : linkage BIT ;	-- vdd
+    q : linkage BIT ;	-- q
+    i1 : linkage BIT ;	-- i1
+    i0 : linkage BIT 	-- i0
+    );
+  END COMPONENT;
+
+  COMPONENT no3_x1
+    port (
+    vss : linkage BIT ;	-- vss
+    vdd : linkage BIT ;	-- vdd
+    nq : linkage BIT ;	-- nq
+    i2 : linkage BIT ;	-- i2
+    i1 : linkage BIT ;	-- i1
+    i0 : linkage BIT 	-- i0
+    );
+  END COMPONENT;
+
+  COMPONENT o3_x2
+    port (
+    vss : linkage BIT ;	-- vss
+    vdd : linkage BIT ;	-- vdd
+    q : linkage BIT ;	-- q
+    i2 : linkage BIT ;	-- i2
+    i1 : linkage BIT ;	-- i1
+    i0 : linkage BIT 	-- i0
+    );
+  END COMPONENT;
+
+  COMPONENT a3_x2
+    port (
+    vss : linkage BIT ;	-- vss
+    vdd : linkage BIT ;	-- vdd
+    q : linkage BIT ;	-- q
+    i2 : linkage BIT ;	-- i2
+    i1 : linkage BIT ;	-- i1
+    i0 : linkage BIT 	-- i0
+    );
+  END COMPONENT;
+
+  COMPONENT o2_x2
+    port (
+    vss : linkage BIT ;	-- vss
+    vdd : linkage BIT ;	-- vdd
+    q : linkage BIT ;	-- q
+    i1 : linkage BIT ;	-- i1
+    i0 : linkage BIT 	-- i0
+    );
+  END COMPONENT;
+
+  COMPONENT no2_x1
+    port (
+    vss : linkage BIT ;	-- vss
+    vdd : linkage BIT ;	-- vdd
+    nq : linkage BIT ;	-- nq
+    i1 : linkage BIT ;	-- i1
+    i0 : linkage BIT 	-- i0
+    );
+  END COMPONENT;
+
+  COMPONENT na3_x1
+    port (
+    vss : linkage BIT ;	-- vss
+    vdd : linkage BIT ;	-- vdd
+    nq : linkage BIT ;	-- nq
+    i2 : linkage BIT ;	-- i2
+    i1 : linkage BIT ;	-- i1
+    i0 : linkage BIT 	-- i0
+    );
+  END COMPONENT;
+
+  COMPONENT na2_x1
+    port (
+    vss : linkage BIT ;	-- vss
+    vdd : linkage BIT ;	-- vdd
+    nq : linkage BIT ;	-- nq
+    i1 : linkage BIT ;	-- i1
+    i0 : linkage BIT 	-- i0
+    );
+  END COMPONENT;
+
+  COMPONENT a2_x2
+    port (
+    vss : linkage BIT ;	-- vss
+    vdd : linkage BIT ;	-- vdd
+    q : linkage BIT ;	-- q
+    i1 : linkage BIT ;	-- i1
+    i0 : linkage BIT 	-- i0
+    );
+  END COMPONENT;
+
+  COMPONENT ao22_x2
+    port (
+    vss : linkage BIT ;	-- vss
+    vdd : linkage BIT ;	-- vdd
+    q : linkage BIT ;	-- q
+    i2 : linkage BIT ;	-- i2
+    i1 : linkage BIT ;	-- i1
+    i0 : linkage BIT 	-- i0
+    );
+  END COMPONENT;
+
+  COMPONENT sff1_x4
+    port (
+    vss : linkage BIT ;	-- vss
+    vdd : linkage BIT ;	-- vdd
+    q : linkage BIT ;	-- q
+    i : linkage BIT ;	-- i
+    ck : linkage BIT 	-- ck
+    );
+  END COMPONENT;
+
+  COMPONENT noa22_x1
+    port (
+    vss : linkage BIT ;	-- vss
+    vdd : linkage BIT ;	-- vdd
+    nq : linkage BIT ;	-- nq
+    i2 : linkage BIT ;	-- i2
+    i1 : linkage BIT ;	-- i1
+    i0 : linkage BIT 	-- i0
+    );
+  END COMPONENT;
+
+  COMPONENT buf_x2
+    port (
+    vss : linkage BIT ;	-- vss
+    vdd : linkage BIT ;	-- vdd
+    q : linkage BIT ;	-- q
+    i : linkage BIT 	-- i
+    );
+  END COMPONENT;
+
+  COMPONENT inv_x2
+    port (
+    vss : linkage BIT ;	-- vss
+    vdd : linkage BIT ;	-- vdd
+    nq : linkage BIT ;	-- nq
+    i : linkage BIT 	-- i
+    );
+  END COMPONENT;
+
+  COMPONENT on12_x1
+    port (
+    vss : linkage BIT ;	-- vss
+    vdd : linkage BIT ;	-- vdd
+    q : linkage BIT ;	-- q
+    i1 : linkage BIT ;	-- i1
+    i0 : linkage BIT 	-- i0
+    );
+  END COMPONENT;
+
+  COMPONENT rowend_x0
+    port (
+    vss : linkage BIT ;	-- vss
+    vdd : linkage BIT 	-- vdd
+    );
+  END COMPONENT;
+
+  COMPONENT tie_x0
+    port (
+    vss : linkage BIT ;	-- vss
+    vdd : linkage BIT 	-- vdd
+    );
+  END COMPONENT;
+
+  SIGNAL noa22_x1_2_sig : BIT;	-- noa22_x1_2_sig
+  SIGNAL on12_x1_3_sig : BIT;	-- on12_x1_3_sig
+  SIGNAL out_latch_5 : BIT;	-- out_latch 5
+  SIGNAL restart_r : BIT;	-- restart_r
+  SIGNAL a2_x2_2_sig : BIT;	-- a2_x2_2_sig
+  SIGNAL ao22_x2_3_sig : BIT;	-- ao22_x2_3_sig
+  SIGNAL na3_x1_sig : BIT;	-- na3_x1_sig
+  SIGNAL shift_reg_6 : BIT;	-- shift_reg 6
+  SIGNAL aux13 : BIT;	-- aux13
+  SIGNAL out_latch_6 : BIT;	-- out_latch 6
+  SIGNAL a2_x2_sig : BIT;	-- a2_x2_sig
+  SIGNAL no2_x1_4_sig : BIT;	-- no2_x1_4_sig
+  SIGNAL ao22_x2_2_sig : BIT;	-- ao22_x2_2_sig
+  SIGNAL a3_x2_4_sig : BIT;	-- a3_x2_4_sig
+  SIGNAL on12_x1_4_sig : BIT;	-- on12_x1_4_sig
+  SIGNAL on12_x1_5_sig : BIT;	-- on12_x1_5_sig
+  SIGNAL not_aux8 : BIT;	-- not_aux8
+  SIGNAL inv_x2_3_sig : BIT;	-- inv_x2_3_sig
+  SIGNAL no2_x1_5_sig : BIT;	-- no2_x1_5_sig
+  SIGNAL inv_x2_sig : BIT;	-- inv_x2_sig
+  SIGNAL o3_x2_sig : BIT;	-- o3_x2_sig
+  SIGNAL on12_x1_2_sig : BIT;	-- on12_x1_2_sig
+  SIGNAL a3_x2_sig : BIT;	-- a3_x2_sig
+  SIGNAL o2_x2_sig : BIT;	-- o2_x2_sig
+  SIGNAL out_latch_0 : BIT;	-- out_latch 0
+  SIGNAL not_out_latch_0 : BIT;	-- not_out_latch 0
+  SIGNAL not_aux4 : BIT;	-- not_aux4
+  SIGNAL na3_x1_2_sig : BIT;	-- na3_x1_2_sig
+  SIGNAL na2_x1_4_sig : BIT;	-- na2_x1_4_sig
+  SIGNAL na2_x1_3_sig : BIT;	-- na2_x1_3_sig
+  SIGNAL aux7 : BIT;	-- aux7
+  SIGNAL not_shift_reg_6 : BIT;	-- not_shift_reg 6
+  SIGNAL o2_x2_5_sig : BIT;	-- o2_x2_5_sig
+  SIGNAL not_out_latch_6 : BIT;	-- not_out_latch 6
+  SIGNAL no2_x1_18_sig : BIT;	-- no2_x1_18_sig
+  SIGNAL no3_x1_6_sig : BIT;	-- no3_x1_6_sig
+  SIGNAL no2_x1_17_sig : BIT;	-- no2_x1_17_sig
+  SIGNAL no2_x1_16_sig : BIT;	-- no2_x1_16_sig
+  SIGNAL no3_x1_5_sig : BIT;	-- no3_x1_5_sig
+  SIGNAL on12_x1_6_sig : BIT;	-- on12_x1_6_sig
+  SIGNAL na2_x1_5_sig : BIT;	-- na2_x1_5_sig
+  SIGNAL a3_x2_5_sig : BIT;	-- a3_x2_5_sig
+  SIGNAL not_aux14 : BIT;	-- not_aux14
+  SIGNAL shift_reg_7 : BIT;	-- shift_reg 7
+  SIGNAL ao22_x2_4_sig : BIT;	-- ao22_x2_4_sig
+  SIGNAL not_aux15 : BIT;	-- not_aux15
+  SIGNAL noa2a2a23_x1_2_sig : BIT;	-- noa2a2a23_x1_2_sig
+  SIGNAL shift_reg_5 : BIT;	-- shift_reg 5
+  SIGNAL an12_x1_2_sig : BIT;	-- an12_x1_2_sig
+  SIGNAL not_shift_reg_4 : BIT;	-- not_shift_reg 4
+  SIGNAL inv_x2_5_sig : BIT;	-- inv_x2_5_sig
+  SIGNAL noa2a22_x1_2_sig : BIT;	-- noa2a22_x1_2_sig
+  SIGNAL o3_x2_4_sig : BIT;	-- o3_x2_4_sig
+  SIGNAL o3_x2_2_sig : BIT;	-- o3_x2_2_sig
+  SIGNAL noa22_x1_3_sig : BIT;	-- noa22_x1_3_sig
+  SIGNAL o2_x2_6_sig : BIT;	-- o2_x2_6_sig
+  SIGNAL oa22_x2_sig : BIT;	-- oa22_x2_sig
+  SIGNAL out_latch_7 : BIT;	-- out_latch 7
+  SIGNAL a3_x2_3_sig : BIT;	-- a3_x2_3_sig
+  SIGNAL no2_x1_19_sig : BIT;	-- no2_x1_19_sig
+  SIGNAL noa2a2a23_x1_3_sig : BIT;	-- noa2a2a23_x1_3_sig
+  SIGNAL shift_reg_1 : BIT;	-- shift_reg 1
+  SIGNAL an12_x1_3_sig : BIT;	-- an12_x1_3_sig
+  SIGNAL out_latch_2 : BIT;	-- out_latch 2
+  SIGNAL no2_x1_7_sig : BIT;	-- no2_x1_7_sig
+  SIGNAL no2_x1_23_sig : BIT;	-- no2_x1_23_sig
+  SIGNAL shift_reg_0 : BIT;	-- shift_reg 0
+  SIGNAL not_reset : BIT;	-- not_reset
+  SIGNAL a3_x2_2_sig : BIT;	-- a3_x2_2_sig
+  SIGNAL na2_x1_2_sig : BIT;	-- na2_x1_2_sig
+  SIGNAL out_latch_1 : BIT;	-- out_latch 1
+  SIGNAL ao22_x2_sig : BIT;	-- ao22_x2_sig
+  SIGNAL aux16 : BIT;	-- aux16
+  SIGNAL no2_x1_8_sig : BIT;	-- no2_x1_8_sig
+  SIGNAL no3_x1_sig : BIT;	-- no3_x1_sig
+  SIGNAL no2_x1_9_sig : BIT;	-- no2_x1_9_sig
+  SIGNAL no3_x1_2_sig : BIT;	-- no3_x1_2_sig
+  SIGNAL o2_x2_3_sig : BIT;	-- o2_x2_3_sig
+  SIGNAL not_out_latch_2 : BIT;	-- not_out_latch 2
+  SIGNAL not_aux5 : BIT;	-- not_aux5
+  SIGNAL noa22_x1_6_sig : BIT;	-- noa22_x1_6_sig
+  SIGNAL no2_x1_6_sig : BIT;	-- no2_x1_6_sig
+  SIGNAL not_out_latch_1 : BIT;	-- not_out_latch 1
+  SIGNAL nao2o22_x1_sig : BIT;	-- nao2o22_x1_sig
+  SIGNAL not_shift_reg_2 : BIT;	-- not_shift_reg 2
+  SIGNAL o2_x2_2_sig : BIT;	-- o2_x2_2_sig
+  SIGNAL mbk_buf_not_aux0 : BIT;	-- mbk_buf_not_aux0
+  SIGNAL not_out_latch_3 : BIT;	-- not_out_latch 3
+  SIGNAL not_pause : BIT;	-- not_pause
+  SIGNAL no2_x1_20_sig : BIT;	-- no2_x1_20_sig
+  SIGNAL not_shift_reg_1 : BIT;	-- not_shift_reg 1
+  SIGNAL o3_x2_3_sig : BIT;	-- o3_x2_3_sig
+  SIGNAL noa22_x1_4_sig : BIT;	-- noa22_x1_4_sig
+  SIGNAL noa2a22_x1_sig : BIT;	-- noa2a22_x1_sig
+  SIGNAL inv_x2_4_sig : BIT;	-- inv_x2_4_sig
+  SIGNAL not_aux9 : BIT;	-- not_aux9
+  SIGNAL inv_x2_2_sig : BIT;	-- inv_x2_2_sig
+  SIGNAL no2_x1_11_sig : BIT;	-- no2_x1_11_sig
+  SIGNAL not_aux6 : BIT;	-- not_aux6
+  SIGNAL no2_x1_12_sig : BIT;	-- no2_x1_12_sig
+  SIGNAL noa2a2a23_x1_sig : BIT;	-- noa2a2a23_x1_sig
+  SIGNAL out_latch_3 : BIT;	-- out_latch 3
+  SIGNAL no2_x1_10_sig : BIT;	-- no2_x1_10_sig
+  SIGNAL xr2_x1_2_sig : BIT;	-- xr2_x1_2_sig
+  SIGNAL on12_x1_sig : BIT;	-- on12_x1_sig
+  SIGNAL not_aux3 : BIT;	-- not_aux3
+  SIGNAL na2_x1_sig : BIT;	-- na2_x1_sig
+  SIGNAL noa22_x1_sig : BIT;	-- noa22_x1_sig
+  SIGNAL cnt_2 : BIT;	-- cnt 2
+  SIGNAL not_aux12 : BIT;	-- not_aux12
+  SIGNAL o2_x2_4_sig : BIT;	-- o2_x2_4_sig
+  SIGNAL no2_x1_15_sig : BIT;	-- no2_x1_15_sig
+  SIGNAL not_shift_reg_5 : BIT;	-- not_shift_reg 5
+  SIGNAL no3_x1_4_sig : BIT;	-- no3_x1_4_sig
+  SIGNAL not_aux11 : BIT;	-- not_aux11
+  SIGNAL not_aux0 : BIT;	-- not_aux0
+  SIGNAL an12_x1_sig : BIT;	-- an12_x1_sig
+  SIGNAL not_aux1 : BIT;	-- not_aux1
+  SIGNAL shift_reg_2 : BIT;	-- shift_reg 2
+  SIGNAL shift_reg_4 : BIT;	-- shift_reg 4
+  SIGNAL no3_x1_3_sig : BIT;	-- no3_x1_3_sig
+  SIGNAL xr2_x1_sig : BIT;	-- xr2_x1_sig
+  SIGNAL mbk_buf_cnt_0 : BIT;	-- mbk_buf_cnt 0
+  SIGNAL no2_x1_sig : BIT;	-- no2_x1_sig
+  SIGNAL no2_x1_22_sig : BIT;	-- no2_x1_22_sig
+  SIGNAL not_aux10 : BIT;	-- not_aux10
+  SIGNAL no2_x1_21_sig : BIT;	-- no2_x1_21_sig
+  SIGNAL cnt_0 : BIT;	-- cnt 0
+  SIGNAL not_cnt_1 : BIT;	-- not_cnt 1
+  SIGNAL no2_x1_13_sig : BIT;	-- no2_x1_13_sig
+  SIGNAL out_latch_4 : BIT;	-- out_latch 4
+  SIGNAL no2_x1_14_sig : BIT;	-- no2_x1_14_sig
+  SIGNAL not_aux2 : BIT;	-- not_aux2
+  SIGNAL aux1 : BIT;	-- aux1
+  SIGNAL not_shift_reg_3 : BIT;	-- not_shift_reg 3
+  SIGNAL shift_reg_3 : BIT;	-- shift_reg 3
+  SIGNAL nao22_x1_sig : BIT;	-- nao22_x1_sig
+  SIGNAL nao22_x1_2_sig : BIT;	-- nao22_x1_2_sig
+  SIGNAL noa22_x1_5_sig : BIT;	-- noa22_x1_5_sig
+  SIGNAL not_right : BIT;	-- not_right
+  SIGNAL mbk_buf_not_cnt_0 : BIT;	-- mbk_buf_not_cnt 0
+  SIGNAL not_cnt_0 : BIT;	-- not_cnt 0
+  SIGNAL no2_x1_3_sig : BIT;	-- no2_x1_3_sig
+  SIGNAL nxr2_x1_sig : BIT;	-- nxr2_x1_sig
+  SIGNAL cnt_1 : BIT;	-- cnt 1
+  SIGNAL no2_x1_2_sig : BIT;	-- no2_x1_2_sig
+
+BEGIN
+
+  cnt_1_ins : sff1_x4
+    PORT MAP (
+    ck => clk,
+    i => no2_x1_2_sig,
+    q => cnt_1,
+    vdd => vdd,
+    vss => vss);
+  nxr2_x1_ins : nxr2_x1
+    PORT MAP (
+    i0 => no2_x1_3_sig,
+    i1 => cnt_1,
+    nq => nxr2_x1_sig,
+    vdd => vdd,
+    vss => vss);
+  no2_x1_2_ins : no2_x1
+    PORT MAP (
+    i0 => reset,
+    i1 => nxr2_x1_sig,
+    nq => no2_x1_2_sig,
+    vdd => vdd,
+    vss => vss);
+  no2_x1_3_ins : no2_x1
+    PORT MAP (
+    i0 => pause,
+    i1 => mbk_buf_not_cnt_0,
+    nq => no2_x1_3_sig,
+    vdd => vdd,
+    vss => vss);
+  shift_reg_3_ins : sff1_x4
+    PORT MAP (
+    ck => clk,
+    i => noa22_x1_5_sig,
+    q => shift_reg_3,
+    vdd => vdd,
+    vss => vss);
+  noa22_x1_5_ins : noa22_x1
+    PORT MAP (
+    i0 => nao22_x1_2_sig,
+    i1 => nao22_x1_sig,
+    i2 => reset,
+    nq => noa22_x1_5_sig,
+    vdd => vdd,
+    vss => vss);
+  mbk_buf_not_cnt_0 : buf_x2
+    PORT MAP (
+    i => not_cnt_0,
+    q => mbk_buf_not_cnt_0,
+    vdd => vdd,
+    vss => vss);
+  not_shift_reg_3_ins : inv_x2
+    PORT MAP (
+    i => shift_reg_3,
+    nq => not_shift_reg_3,
+    vdd => vdd,
+    vss => vss);
+  not_right_ins : inv_x2
+    PORT MAP (
+    i => right,
+    nq => not_right,
+    vdd => vdd,
+    vss => vss);
+  no2_x1_13_ins : no2_x1
+    PORT MAP (
+    i0 => reset,
+    i1 => no3_x1_3_sig,
+    nq => no2_x1_13_sig,
+    vdd => vdd,
+    vss => vss);
+  not_cnt_1_ins : inv_x2
+    PORT MAP (
+    i => cnt_1,
+    nq => not_cnt_1,
+    vdd => vdd,
+    vss => vss);
+  out_latch_4_ins : sff1_x4
+    PORT MAP (
+    ck => clk,
+    i => no2_x1_13_sig,
+    q => out_latch_4,
+    vdd => vdd,
+    vss => vss);
+  not_aux2_ins : a2_x2
+    PORT MAP (
+    i0 => cnt_1,
+    i1 => aux1,
+    q => not_aux2,
+    vdd => vdd,
+    vss => vss);
+  no2_x1_14_ins : no2_x1
+    PORT MAP (
+    i0 => out_latch_4,
+    i1 => aux1,
+    nq => no2_x1_14_sig,
+    vdd => vdd,
+    vss => vss);
+  not_cnt_0_ins : inv_x4
+    PORT MAP (
+    i => cnt_0,
+    nq => not_cnt_0,
+    vdd => vdd,
+    vss => vss);
+  nao22_x1_2_ins : nao22_x1
+    PORT MAP (
+    i0 => pause,
+    i1 => shift_reg_2,
+    i2 => no2_x1_22_sig,
+    nq => nao22_x1_2_sig,
+    vdd => vdd,
+    vss => vss);
+  no2_x1_22_ins : no2_x1
+    PORT MAP (
+    i0 => right,
+    i1 => not_aux10,
+    nq => no2_x1_22_sig,
+    vdd => vdd,
+    vss => vss);
+  nao22_x1_ins : nao22_x1
+    PORT MAP (
+    i0 => pause,
+    i1 => shift_reg_4,
+    i2 => no2_x1_21_sig,
+    nq => nao22_x1_sig,
+    vdd => vdd,
+    vss => vss);
+  no2_x1_21_ins : no2_x1
+    PORT MAP (
+    i0 => not_aux10,
+    i1 => not_right,
+    nq => no2_x1_21_sig,
+    vdd => vdd,
+    vss => vss);
+  cnt_0_ins : sff1_x4
+    PORT MAP (
+    ck => clk,
+    i => no2_x1_sig,
+    q => cnt_0,
+    vdd => vdd,
+    vss => vss);
+  mbk_buf_cnt_0 : buf_x2
+    PORT MAP (
+    i => cnt_0,
+    q => mbk_buf_cnt_0,
+    vdd => vdd,
+    vss => vss);
+  no2_x1_ins : no2_x1
+    PORT MAP (
+    i0 => reset,
+    i1 => xr2_x1_sig,
+    nq => no2_x1_sig,
+    vdd => vdd,
+    vss => vss);
+  xr2_x1_ins : xr2_x1
+    PORT MAP (
+    i0 => mbk_buf_cnt_0,
+    i1 => pause,
+    q => xr2_x1_sig,
+    vdd => vdd,
+    vss => vss);
+  not_aux10_ins : a2_x2
+    PORT MAP (
+    i0 => pause,
+    i1 => not_shift_reg_3,
+    q => not_aux10,
+    vdd => vdd,
+    vss => vss);
+  aux1_ins : no2_x1
+    PORT MAP (
+    i0 => pause,
+    i1 => not_aux0,
+    nq => aux1,
+    vdd => vdd,
+    vss => vss);
+  not_aux1_ins : inv_x4
+    PORT MAP (
+    i => aux1,
+    nq => not_aux1,
+    vdd => vdd,
+    vss => vss);
+  no3_x1_4_ins : no3_x1
+    PORT MAP (
+    i0 => not_aux11,
+    i1 => no2_x1_14_sig,
+    i2 => not_shift_reg_5,
+    nq => no3_x1_4_sig,
+    vdd => vdd,
+    vss => vss);
+  an12_x1_ins : an12_x1
+    PORT MAP (
+    i0 => not_aux2,
+    i1 => out_latch_4,
+    q => an12_x1_sig,
+    vdd => vdd,
+    vss => vss);
+  no3_x1_3_ins : no3_x1
+    PORT MAP (
+    i0 => no2_x1_15_sig,
+    i1 => no3_x1_4_sig,
+    i2 => an12_x1_sig,
+    nq => no3_x1_3_sig,
+    vdd => vdd,
+    vss => vss);
+  not_aux12_ins : o2_x2
+    PORT MAP (
+    i0 => right,
+    i1 => not_cnt_1,
+    q => not_aux12,
+    vdd => vdd,
+    vss => vss);
+  o2_x2_4_ins : o2_x2
+    PORT MAP (
+    i0 => not_aux1,
+    i1 => not_aux12,
+    q => o2_x2_4_sig,
+    vdd => vdd,
+    vss => vss);
+  not_aux0_ins : on12_x1
+    PORT MAP (
+    i0 => cnt_2,
+    i1 => not_cnt_0,
+    q => not_aux0,
+    vdd => vdd,
+    vss => vss);
+  cnt_2_ins : sff1_x4
+    PORT MAP (
+    ck => clk,
+    i => noa22_x1_sig,
+    q => cnt_2,
+    vdd => vdd,
+    vss => vss);
+  no2_x1_15_ins : no2_x1
+    PORT MAP (
+    i0 => o2_x2_4_sig,
+    i1 => not_shift_reg_3,
+    nq => no2_x1_15_sig,
+    vdd => vdd,
+    vss => vss);
+  noa22_x1_ins : noa22_x1
+    PORT MAP (
+    i0 => on12_x1_sig,
+    i1 => na2_x1_sig,
+    i2 => reset,
+    nq => noa22_x1_sig,
+    vdd => vdd,
+    vss => vss);
+  na2_x1_ins : na2_x1
+    PORT MAP (
+    i0 => not_aux3,
+    i1 => cnt_2,
+    nq => na2_x1_sig,
+    vdd => vdd,
+    vss => vss);
+  xr2_x1_2_ins : xr2_x1
+    PORT MAP (
+    i0 => mbk_buf_cnt_0,
+    i1 => cnt_2,
+    q => xr2_x1_2_sig,
+    vdd => vdd,
+    vss => vss);
+  on12_x1_ins : on12_x1
+    PORT MAP (
+    i0 => xr2_x1_2_sig,
+    i1 => not_aux3,
+    q => on12_x1_sig,
+    vdd => vdd,
+    vss => vss);
+  not_aux3_ins : o2_x2
+    PORT MAP (
+    i0 => pause,
+    i1 => not_cnt_1,
+    q => not_aux3,
+    vdd => vdd,
+    vss => vss);
+  no2_x1_12_ins : no2_x1
+    PORT MAP (
+    i0 => not_aux6,
+    i1 => not_aux11,
+    nq => no2_x1_12_sig,
+    vdd => vdd,
+    vss => vss);
+  noa2a2a23_x1_ins : noa2a2a23_x1
+    PORT MAP (
+    i0 => shift_reg_4,
+    i1 => no2_x1_12_sig,
+    i2 => no2_x1_11_sig,
+    i3 => shift_reg_2,
+    i4 => inv_x2_2_sig,
+    i5 => out_latch_3,
+    nq => noa2a2a23_x1_sig,
+    vdd => vdd,
+    vss => vss);
+  no2_x1_10_ins : no2_x1
+    PORT MAP (
+    i0 => reset,
+    i1 => noa2a2a23_x1_sig,
+    nq => no2_x1_10_sig,
+    vdd => vdd,
+    vss => vss);
+  inv_x2_2_ins : inv_x2
+    PORT MAP (
+    i => not_aux2,
+    nq => inv_x2_2_sig,
+    vdd => vdd,
+    vss => vss);
+  out_latch_3_ins : sff1_x4
+    PORT MAP (
+    ck => clk,
+    i => no2_x1_10_sig,
+    q => out_latch_3,
+    vdd => vdd,
+    vss => vss);
+  inv_x2_4_ins : inv_x2
+    PORT MAP (
+    i => not_aux9,
+    nq => inv_x2_4_sig,
+    vdd => vdd,
+    vss => vss);
+  not_aux9_ins : o2_x2
+    PORT MAP (
+    i0 => pause,
+    i1 => not_shift_reg_3,
+    q => not_aux9,
+    vdd => vdd,
+    vss => vss);
+  no2_x1_11_ins : no2_x1
+    PORT MAP (
+    i0 => not_aux6,
+    i1 => not_aux12,
+    nq => no2_x1_11_sig,
+    vdd => vdd,
+    vss => vss);
+  noa2a22_x1_ins : noa2a22_x1
+    PORT MAP (
+    i0 => pause,
+    i1 => shift_reg_2,
+    i2 => inv_x2_4_sig,
+    i3 => right,
+    nq => noa2a22_x1_sig,
+    vdd => vdd,
+    vss => vss);
+  not_aux11_ins : o2_x2
+    PORT MAP (
+    i0 => not_right,
+    i1 => not_cnt_1,
+    q => not_aux11,
+    vdd => vdd,
+    vss => vss);
+  noa22_x1_4_ins : noa22_x1
+    PORT MAP (
+    i0 => o3_x2_3_sig,
+    i1 => noa2a22_x1_sig,
+    i2 => reset,
+    nq => noa22_x1_4_sig,
+    vdd => vdd,
+    vss => vss);
+  o3_x2_3_ins : o3_x2
+    PORT MAP (
+    i0 => right,
+    i1 => not_shift_reg_1,
+    i2 => no2_x1_20_sig,
+    q => o3_x2_3_sig,
+    vdd => vdd,
+    vss => vss);
+  no2_x1_20_ins : no2_x1
+    PORT MAP (
+    i0 => not_pause,
+    i1 => shift_reg_2,
+    nq => no2_x1_20_sig,
+    vdd => vdd,
+    vss => vss);
+  shift_reg_2_ins : sff1_x4
+    PORT MAP (
+    ck => clk,
+    i => noa22_x1_4_sig,
+    q => shift_reg_2,
+    vdd => vdd,
+    vss => vss);
+  nao2o22_x1_ins : nao2o22_x1
+    PORT MAP (
+    i0 => o2_x2_2_sig,
+    i1 => not_shift_reg_2,
+    i2 => not_aux2,
+    i3 => not_out_latch_1,
+    nq => nao2o22_x1_sig,
+    vdd => vdd,
+    vss => vss);
+  mbk_buf_not_aux0 : buf_x2
+    PORT MAP (
+    i => not_aux0,
+    q => mbk_buf_not_aux0,
+    vdd => vdd,
+    vss => vss);
+  q_3_ins : buf_x2
+    PORT MAP (
+    i => out_latch_3,
+    q => q(3),
+    vdd => vdd,
+    vss => vss);
+  o2_x2_2_ins : o2_x2
+    PORT MAP (
+    i0 => not_aux1,
+    i1 => not_aux11,
+    q => o2_x2_2_sig,
+    vdd => vdd,
+    vss => vss);
+  not_aux6_ins : a2_x2
+    PORT MAP (
+    i0 => not_aux1,
+    i1 => not_out_latch_3,
+    q => not_aux6,
+    vdd => vdd,
+    vss => vss);
+  not_out_latch_3_ins : inv_x2
+    PORT MAP (
+    i => out_latch_3,
+    nq => not_out_latch_3,
+    vdd => vdd,
+    vss => vss);
+  not_aux5_ins : a2_x2
+    PORT MAP (
+    i0 => not_out_latch_2,
+    i1 => not_aux1,
+    q => not_aux5,
+    vdd => vdd,
+    vss => vss);
+  no2_x1_8_ins : no2_x1
+    PORT MAP (
+    i0 => not_aux2,
+    i1 => not_out_latch_2,
+    nq => no2_x1_8_sig,
+    vdd => vdd,
+    vss => vss);
+  shift_reg_4_ins : sff1_x4
+    PORT MAP (
+    ck => clk,
+    i => noa22_x1_6_sig,
+    q => shift_reg_4,
+    vdd => vdd,
+    vss => vss);
+  not_shift_reg_2_ins : inv_x2
+    PORT MAP (
+    i => shift_reg_2,
+    nq => not_shift_reg_2,
+    vdd => vdd,
+    vss => vss);
+  no3_x1_2_ins : no3_x1
+    PORT MAP (
+    i0 => not_shift_reg_3,
+    i1 => not_aux11,
+    i2 => not_aux5,
+    nq => no3_x1_2_sig,
+    vdd => vdd,
+    vss => vss);
+  no3_x1_ins : no3_x1
+    PORT MAP (
+    i0 => no3_x1_2_sig,
+    i1 => no2_x1_9_sig,
+    i2 => no2_x1_8_sig,
+    nq => no3_x1_sig,
+    vdd => vdd,
+    vss => vss);
+  no2_x1_6_ins : no2_x1
+    PORT MAP (
+    i0 => pause,
+    i1 => not_aux12,
+    nq => no2_x1_6_sig,
+    vdd => vdd,
+    vss => vss);
+  no2_x1_9_ins : no2_x1
+    PORT MAP (
+    i0 => not_shift_reg_1,
+    i1 => o2_x2_3_sig,
+    nq => no2_x1_9_sig,
+    vdd => vdd,
+    vss => vss);
+  o2_x2_3_ins : o2_x2
+    PORT MAP (
+    i0 => not_aux12,
+    i1 => not_aux5,
+    q => o2_x2_3_sig,
+    vdd => vdd,
+    vss => vss);
+  aux16_ins : no2_x1
+    PORT MAP (
+    i0 => right,
+    i1 => pause,
+    nq => aux16,
+    vdd => vdd,
+    vss => vss);
+  ao22_x2_ins : ao22_x2
+    PORT MAP (
+    i0 => a3_x2_2_sig,
+    i1 => nao2o22_x1_sig,
+    i2 => not_reset,
+    q => ao22_x2_sig,
+    vdd => vdd,
+    vss => vss);
+  out_latch_1_ins : sff1_x4
+    PORT MAP (
+    ck => clk,
+    i => ao22_x2_sig,
+    q => out_latch_1,
+    vdd => vdd,
+    vss => vss);
+  na2_x1_2_ins : na2_x1
+    PORT MAP (
+    i0 => mbk_buf_not_aux0,
+    i1 => not_out_latch_1,
+    nq => na2_x1_2_sig,
+    vdd => vdd,
+    vss => vss);
+  no2_x1_23_ins : no2_x1
+    PORT MAP (
+    i0 => not_pause,
+    i1 => shift_reg_4,
+    nq => no2_x1_23_sig,
+    vdd => vdd,
+    vss => vss);
+  not_out_latch_1_ins : inv_x2
+    PORT MAP (
+    i => out_latch_1,
+    nq => not_out_latch_1,
+    vdd => vdd,
+    vss => vss);
+  shift_reg_1_ins : sff1_x4
+    PORT MAP (
+    ck => clk,
+    i => an12_x1_3_sig,
+    q => shift_reg_1,
+    vdd => vdd,
+    vss => vss);
+  a3_x2_2_ins : a3_x2
+    PORT MAP (
+    i0 => no2_x1_6_sig,
+    i1 => shift_reg_0,
+    i2 => na2_x1_2_sig,
+    q => a3_x2_2_sig,
+    vdd => vdd,
+    vss => vss);
+  not_out_latch_2_ins : inv_x2
+    PORT MAP (
+    i => out_latch_2,
+    nq => not_out_latch_2,
+    vdd => vdd,
+    vss => vss);
+  no2_x1_7_ins : no2_x1
+    PORT MAP (
+    i0 => reset,
+    i1 => no3_x1_sig,
+    nq => no2_x1_7_sig,
+    vdd => vdd,
+    vss => vss);
+  out_latch_2_ins : sff1_x4
+    PORT MAP (
+    ck => clk,
+    i => no2_x1_7_sig,
+    q => out_latch_2,
+    vdd => vdd,
+    vss => vss);
+  no2_x1_19_ins : no2_x1
+    PORT MAP (
+    i0 => pause,
+    i1 => not_right,
+    nq => no2_x1_19_sig,
+    vdd => vdd,
+    vss => vss);
+  an12_x1_3_ins : an12_x1
+    PORT MAP (
+    i0 => noa2a2a23_x1_3_sig,
+    i1 => not_reset,
+    q => an12_x1_3_sig,
+    vdd => vdd,
+    vss => vss);
+  noa2a2a23_x1_3_ins : noa2a2a23_x1
+    PORT MAP (
+    i0 => shift_reg_0,
+    i1 => aux16,
+    i2 => pause,
+    i3 => shift_reg_1,
+    i4 => shift_reg_2,
+    i5 => no2_x1_19_sig,
+    nq => noa2a2a23_x1_3_sig,
+    vdd => vdd,
+    vss => vss);
+  not_shift_reg_1_ins : inv_x2
+    PORT MAP (
+    i => shift_reg_1,
+    nq => not_shift_reg_1,
+    vdd => vdd,
+    vss => vss);
+  inv_x2_5_ins : inv_x2
+    PORT MAP (
+    i => not_aux9,
+    nq => inv_x2_5_sig,
+    vdd => vdd,
+    vss => vss);
+  o2_x2_6_ins : o2_x2
+    PORT MAP (
+    i0 => not_aux2,
+    i1 => out_latch_7,
+    q => o2_x2_6_sig,
+    vdd => vdd,
+    vss => vss);
+  oa22_x2_ins : oa22_x2
+    PORT MAP (
+    i0 => out_latch_7,
+    i1 => mbk_buf_not_aux0,
+    i2 => o3_x2_2_sig,
+    q => oa22_x2_sig,
+    vdd => vdd,
+    vss => vss);
+  out_latch_7_ins : sff1_x4
+    PORT MAP (
+    ck => clk,
+    i => a3_x2_3_sig,
+    q => out_latch_7,
+    vdd => vdd,
+    vss => vss);
+  not_pause_ins : inv_x2
+    PORT MAP (
+    i => pause,
+    nq => not_pause,
+    vdd => vdd,
+    vss => vss);
+  a3_x2_3_ins : a3_x2
+    PORT MAP (
+    i0 => noa22_x1_3_sig,
+    i1 => o2_x2_6_sig,
+    i2 => oa22_x2_sig,
+    q => a3_x2_3_sig,
+    vdd => vdd,
+    vss => vss);
+  not_shift_reg_4_ins : inv_x2
+    PORT MAP (
+    i => shift_reg_4,
+    nq => not_shift_reg_4,
+    vdd => vdd,
+    vss => vss);
+  o3_x2_2_ins : o3_x2
+    PORT MAP (
+    i0 => a(7),
+    i1 => pause,
+    i2 => not_aux11,
+    q => o3_x2_2_sig,
+    vdd => vdd,
+    vss => vss);
+  o3_x2_4_ins : o3_x2
+    PORT MAP (
+    i0 => not_right,
+    i1 => not_shift_reg_5,
+    i2 => no2_x1_23_sig,
+    q => o3_x2_4_sig,
+    vdd => vdd,
+    vss => vss);
+  noa2a22_x1_2_ins : noa2a22_x1
+    PORT MAP (
+    i0 => pause,
+    i1 => shift_reg_4,
+    i2 => inv_x2_5_sig,
+    i3 => not_right,
+    nq => noa2a22_x1_2_sig,
+    vdd => vdd,
+    vss => vss);
+  noa22_x1_6_ins : noa22_x1
+    PORT MAP (
+    i0 => o3_x2_4_sig,
+    i1 => noa2a22_x1_2_sig,
+    i2 => reset,
+    nq => noa22_x1_6_sig,
+    vdd => vdd,
+    vss => vss);
+  not_shift_reg_5_ins : inv_x2
+    PORT MAP (
+    i => shift_reg_5,
+    nq => not_shift_reg_5,
+    vdd => vdd,
+    vss => vss);
+  shift_reg_0_ins : sff1_x4
+    PORT MAP (
+    ck => clk,
+    i => an12_x1_2_sig,
+    q => shift_reg_0,
+    vdd => vdd,
+    vss => vss);
+  noa2a2a23_x1_2_ins : noa2a2a23_x1
+    PORT MAP (
+    i0 => aux16,
+    i1 => a(0),
+    i2 => pause,
+    i3 => shift_reg_0,
+    i4 => shift_reg_1,
+    i5 => not_aux15,
+    nq => noa2a2a23_x1_2_sig,
+    vdd => vdd,
+    vss => vss);
+  not_aux15_ins : a2_x2
+    PORT MAP (
+    i0 => right,
+    i1 => not_pause,
+    q => not_aux15,
+    vdd => vdd,
+    vss => vss);
+  an12_x1_2_ins : an12_x1
+    PORT MAP (
+    i0 => noa2a2a23_x1_2_sig,
+    i1 => not_reset,
+    q => an12_x1_2_sig,
+    vdd => vdd,
+    vss => vss);
+  shift_reg_7_ins : sff1_x4
+    PORT MAP (
+    ck => clk,
+    i => ao22_x2_4_sig,
+    q => shift_reg_7,
+    vdd => vdd,
+    vss => vss);
+  ao22_x2_4_ins : ao22_x2
+    PORT MAP (
+    i0 => shift_reg_7,
+    i1 => not_pause,
+    i2 => a3_x2_5_sig,
+    q => ao22_x2_4_sig,
+    vdd => vdd,
+    vss => vss);
+  a3_x2_5_ins : a3_x2
+    PORT MAP (
+    i0 => not_reset,
+    i1 => on12_x1_6_sig,
+    i2 => na2_x1_5_sig,
+    q => a3_x2_5_sig,
+    vdd => vdd,
+    vss => vss);
+  na2_x1_5_ins : na2_x1
+    PORT MAP (
+    i0 => not_aux14,
+    i1 => not_pause,
+    nq => na2_x1_5_sig,
+    vdd => vdd,
+    vss => vss);
+  noa22_x1_3_ins : noa22_x1
+    PORT MAP (
+    i0 => not_aux2,
+    i1 => not_aux14,
+    i2 => reset,
+    nq => noa22_x1_3_sig,
+    vdd => vdd,
+    vss => vss);
+  no3_x1_5_ins : no3_x1
+    PORT MAP (
+    i0 => no3_x1_6_sig,
+    i1 => no2_x1_18_sig,
+    i2 => no2_x1_17_sig,
+    nq => no3_x1_5_sig,
+    vdd => vdd,
+    vss => vss);
+  no2_x1_16_ins : no2_x1
+    PORT MAP (
+    i0 => reset,
+    i1 => no3_x1_5_sig,
+    nq => no2_x1_16_sig,
+    vdd => vdd,
+    vss => vss);
+  na2_x1_4_ins : na2_x1
+    PORT MAP (
+    i0 => right,
+    i1 => shift_reg_7,
+    nq => na2_x1_4_sig,
+    vdd => vdd,
+    vss => vss);
+  not_aux14_ins : a2_x2
+    PORT MAP (
+    i0 => not_right,
+    i1 => not_shift_reg_6,
+    q => not_aux14,
+    vdd => vdd,
+    vss => vss);
+  no2_x1_17_ins : no2_x1
+    PORT MAP (
+    i0 => not_aux2,
+    i1 => not_out_latch_6,
+    nq => no2_x1_17_sig,
+    vdd => vdd,
+    vss => vss);
+  aux7_ins : na2_x1
+    PORT MAP (
+    i0 => not_right,
+    i1 => not_shift_reg_4,
+    nq => aux7,
+    vdd => vdd,
+    vss => vss);
+  na3_x1_2_ins : na3_x1
+    PORT MAP (
+    i0 => not_pause,
+    i1 => na2_x1_4_sig,
+    i2 => na2_x1_3_sig,
+    nq => na3_x1_2_sig,
+    vdd => vdd,
+    vss => vss);
+  na2_x1_3_ins : na2_x1
+    PORT MAP (
+    i0 => not_right,
+    i1 => shift_reg_5,
+    nq => na2_x1_3_sig,
+    vdd => vdd,
+    vss => vss);
+  on12_x1_6_ins : on12_x1
+    PORT MAP (
+    i0 => not_aux15,
+    i1 => a(7),
+    q => on12_x1_6_sig,
+    vdd => vdd,
+    vss => vss);
+  no2_x1_18_ins : no2_x1
+    PORT MAP (
+    i0 => not_shift_reg_5,
+    i1 => o2_x2_5_sig,
+    nq => no2_x1_18_sig,
+    vdd => vdd,
+    vss => vss);
+  not_aux4_ins : a2_x2
+    PORT MAP (
+    i0 => not_out_latch_0,
+    i1 => not_aux1,
+    q => not_aux4,
+    vdd => vdd,
+    vss => vss);
+  no3_x1_6_ins : no3_x1
+    PORT MAP (
+    i0 => inv_x2_3_sig,
+    i1 => not_aux11,
+    i2 => not_aux8,
+    nq => no3_x1_6_sig,
+    vdd => vdd,
+    vss => vss);
+  inv_x2_3_ins : inv_x2
+    PORT MAP (
+    i => shift_reg_7,
+    nq => inv_x2_3_sig,
+    vdd => vdd,
+    vss => vss);
+  o2_x2_ins : o2_x2
+    PORT MAP (
+    i0 => not_aux2,
+    i1 => not_out_latch_0,
+    q => o2_x2_sig,
+    vdd => vdd,
+    vss => vss);
+  not_out_latch_0_ins : inv_x2
+    PORT MAP (
+    i => out_latch_0,
+    nq => not_out_latch_0,
+    vdd => vdd,
+    vss => vss);
+  not_aux8_ins : a2_x2
+    PORT MAP (
+    i0 => not_out_latch_6,
+    i1 => not_aux1,
+    q => not_aux8,
+    vdd => vdd,
+    vss => vss);
+  a3_x2_ins : a3_x2
+    PORT MAP (
+    i0 => o2_x2_sig,
+    i1 => on12_x1_2_sig,
+    i2 => o3_x2_sig,
+    q => a3_x2_sig,
+    vdd => vdd,
+    vss => vss);
+  on12_x1_2_ins : on12_x1
+    PORT MAP (
+    i0 => no2_x1_5_sig,
+    i1 => not_shift_reg_1,
+    q => on12_x1_2_sig,
+    vdd => vdd,
+    vss => vss);
+  no2_x1_5_ins : no2_x1
+    PORT MAP (
+    i0 => not_aux11,
+    i1 => not_aux4,
+    nq => no2_x1_5_sig,
+    vdd => vdd,
+    vss => vss);
+  o3_x2_ins : o3_x2
+    PORT MAP (
+    i0 => not_aux12,
+    i1 => inv_x2_sig,
+    i2 => not_aux4,
+    q => o3_x2_sig,
+    vdd => vdd,
+    vss => vss);
+  ao22_x2_2_ins : ao22_x2
+    PORT MAP (
+    i0 => shift_reg_5,
+    i1 => not_pause,
+    i2 => a3_x2_4_sig,
+    q => ao22_x2_2_sig,
+    vdd => vdd,
+    vss => vss);
+  on12_x1_4_ins : on12_x1
+    PORT MAP (
+    i0 => not_pause,
+    i1 => aux7,
+    q => on12_x1_4_sig,
+    vdd => vdd,
+    vss => vss);
+  shift_reg_5_ins : sff1_x4
+    PORT MAP (
+    ck => clk,
+    i => ao22_x2_2_sig,
+    q => shift_reg_5,
+    vdd => vdd,
+    vss => vss);
+  a3_x2_4_ins : a3_x2
+    PORT MAP (
+    i0 => not_reset,
+    i1 => on12_x1_5_sig,
+    i2 => on12_x1_4_sig,
+    q => a3_x2_4_sig,
+    vdd => vdd,
+    vss => vss);
+  o2_x2_5_ins : o2_x2
+    PORT MAP (
+    i0 => not_aux12,
+    i1 => not_aux8,
+    q => o2_x2_5_sig,
+    vdd => vdd,
+    vss => vss);
+  a2_x2_ins : a2_x2
+    PORT MAP (
+    i0 => not_reset,
+    i1 => not_aux2,
+    q => a2_x2_sig,
+    vdd => vdd,
+    vss => vss);
+  no2_x1_4_ins : no2_x1
+    PORT MAP (
+    i0 => reset,
+    i1 => a3_x2_sig,
+    nq => no2_x1_4_sig,
+    vdd => vdd,
+    vss => vss);
+  not_reset_ins : inv_x2
+    PORT MAP (
+    i => reset,
+    nq => not_reset,
+    vdd => vdd,
+    vss => vss);
+  out_latch_0_ins : sff1_x4
+    PORT MAP (
+    ck => clk,
+    i => no2_x1_4_sig,
+    q => out_latch_0,
+    vdd => vdd,
+    vss => vss);
+  q_1_ins : buf_x2
+    PORT MAP (
+    i => out_latch_1,
+    q => q(1),
+    vdd => vdd,
+    vss => vss);
+  not_shift_reg_6_ins : inv_x2
+    PORT MAP (
+    i => shift_reg_6,
+    nq => not_shift_reg_6,
+    vdd => vdd,
+    vss => vss);
+  na3_x1_ins : na3_x1
+    PORT MAP (
+    i0 => aux13,
+    i1 => not_aux2,
+    i2 => aux7,
+    nq => na3_x1_sig,
+    vdd => vdd,
+    vss => vss);
+  out_latch_6_ins : sff1_x4
+    PORT MAP (
+    ck => clk,
+    i => no2_x1_16_sig,
+    q => out_latch_6,
+    vdd => vdd,
+    vss => vss);
+  not_out_latch_6_ins : inv_x2
+    PORT MAP (
+    i => out_latch_6,
+    nq => not_out_latch_6,
+    vdd => vdd,
+    vss => vss);
+  aux13_ins : na2_x1
+    PORT MAP (
+    i0 => right,
+    i1 => not_shift_reg_6,
+    nq => aux13,
+    vdd => vdd,
+    vss => vss);
+  a2_x2_2_ins : a2_x2
+    PORT MAP (
+    i0 => na3_x1_2_sig,
+    i1 => ao22_x2_3_sig,
+    q => a2_x2_2_sig,
+    vdd => vdd,
+    vss => vss);
+  shift_reg_6_ins : sff1_x4
+    PORT MAP (
+    ck => clk,
+    i => a2_x2_2_sig,
+    q => shift_reg_6,
+    vdd => vdd,
+    vss => vss);
+  ao22_x2_3_ins : ao22_x2
+    PORT MAP (
+    i0 => shift_reg_6,
+    i1 => not_pause,
+    i2 => not_reset,
+    q => ao22_x2_3_sig,
+    vdd => vdd,
+    vss => vss);
+  on12_x1_5_ins : on12_x1
+    PORT MAP (
+    i0 => not_pause,
+    i1 => aux13,
+    q => on12_x1_5_sig,
+    vdd => vdd,
+    vss => vss);
+  restart_r_ins : sff1_x4
+    PORT MAP (
+    ck => clk,
+    i => a2_x2_sig,
+    q => restart_r,
+    vdd => vdd,
+    vss => vss);
+  q_2_ins : buf_x2
+    PORT MAP (
+    i => out_latch_2,
+    q => q(2),
+    vdd => vdd,
+    vss => vss);
+  q_0_ins : buf_x2
+    PORT MAP (
+    i => out_latch_0,
+    q => q(0),
+    vdd => vdd,
+    vss => vss);
+  q_4_ins : buf_x2
+    PORT MAP (
+    i => out_latch_4,
+    q => q(4),
+    vdd => vdd,
+    vss => vss);
+  cycle_restart_ins : buf_x2
+    PORT MAP (
+    i => restart_r,
+    q => cycle_restart,
+    vdd => vdd,
+    vss => vss);
+  q_6_ins : buf_x2
+    PORT MAP (
+    i => out_latch_6,
+    q => q(6),
+    vdd => vdd,
+    vss => vss);
+  out_latch_5_ins : sff1_x4
+    PORT MAP (
+    ck => clk,
+    i => noa22_x1_2_sig,
+    q => out_latch_5,
+    vdd => vdd,
+    vss => vss);
+  noa22_x1_2_ins : noa22_x1
+    PORT MAP (
+    i0 => na3_x1_sig,
+    i1 => on12_x1_3_sig,
+    i2 => reset,
+    nq => noa22_x1_2_sig,
+    vdd => vdd,
+    vss => vss);
+  q_7_ins : buf_x2
+    PORT MAP (
+    i => out_latch_7,
+    q => q(7),
+    vdd => vdd,
+    vss => vss);
+  q_5_ins : buf_x2
+    PORT MAP (
+    i => out_latch_5,
+    q => q(5),
+    vdd => vdd,
+    vss => vss);
+  inv_x2_ins : inv_x2
+    PORT MAP (
+    i => a(0),
+    nq => inv_x2_sig,
+    vdd => vdd,
+    vss => vss);
+  on12_x1_3_ins : on12_x1
+    PORT MAP (
+    i0 => out_latch_5,
+    i1 => not_aux2,
+    q => on12_x1_3_sig,
+    vdd => vdd,
+    vss => vss);
+  tiex0_1 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_2 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_3 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_4 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_5 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_6 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_7 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_8 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_9 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_10 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_11 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_12 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_13 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_14 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_15 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_16 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_17 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_18 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_19 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_20 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_21 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_22 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_23 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_24 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_25 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_26 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_27 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_28 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_29 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_30 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  rowendx0_31 : rowend_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_32 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_33 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  rowendx0_34 : rowend_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_35 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_36 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_37 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_38 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_39 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_40 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_41 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_42 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_43 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  rowendx0_44 : rowend_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_45 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_46 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_47 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_48 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_49 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_50 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_51 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_52 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_53 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_54 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_55 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_56 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_57 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_58 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_59 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_60 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_61 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_62 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_63 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_64 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_65 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_66 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_67 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_68 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_69 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_70 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_71 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_72 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_73 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_74 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  rowendx0_75 : rowend_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_76 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_77 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_78 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_79 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_80 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_81 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_82 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_83 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_84 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_85 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_86 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_87 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_88 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_89 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_90 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  rowendx0_91 : rowend_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_92 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_93 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_94 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_95 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_96 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_97 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  rowendx0_98 : rowend_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_99 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_100 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_101 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_102 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_103 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_104 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_105 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+  tiex0_106 : tie_x0
+    PORT MAP (
+    vdd => vdd,
+    vss => vss);
+
+end VST;

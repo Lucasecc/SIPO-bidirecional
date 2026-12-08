@@ -1,0 +1,354 @@
+N:a 0:-1:0 ps
+N:a 1:-1:0 ps
+N:a 2:-1:0 ps
+N:a 3:-1:0 ps
+N:a 4:-1:0 ps
+N:a 5:-1:0 ps
+N:a 6:-1:0 ps
+N:a 7:-1:0 ps
+N:a2_x2_2_sig:-1:1370 ps
+N:a2_x2_sig:-1:2221 ps
+N:a3_x2_2_sig:-1:2067 ps
+N:a3_x2_3_sig:-1:2694 ps
+N:a3_x2_4_sig:-1:1687 ps
+N:a3_x2_5_sig:-1:1665 ps
+N:a3_x2_sig:-1:2749 ps
+N:an12_x1_2_sig:-1:1262 ps
+N:an12_x1_3_sig:-1:1262 ps
+N:an12_x1_sig:-1:2114 ps
+N:ao22_x2_2_sig:-1:2123 ps
+N:ao22_x2_3_sig:-1:1038 ps
+N:ao22_x2_4_sig:-1:2101 ps
+N:ao22_x2_sig:-1:2708 ps
+N:aux1:-1:1354 ps
+N:aux13:-1:915 ps
+N:aux16:-1:301 ps
+N:aux7:-1:931 ps
+N:clk:-1:0 ps
+N:cnt 0:-1:527 ps
+N:cnt 1:-1:536 ps
+N:cnt 2:-1:537 ps
+N:cycle_restart:-1:905 ps
+N:inv_x2_2_sig:-1:2033 ps
+N:inv_x2_3_sig:-1:666 ps
+N:inv_x2_4_sig:-1:1251 ps
+N:inv_x2_5_sig:-1:1251 ps
+N:inv_x2_sig:-1:136 ps
+N:mbk_buf_cnt 0:-1:998 ps
+N:mbk_buf_not_aux0:-1:1442 ps
+N:mbk_buf_not_cnt 0:-1:1068 ps
+N:na2_x1_2_sig:-1:1648 ps
+N:na2_x1_3_sig:-1:734 ps
+N:na2_x1_4_sig:-1:734 ps
+N:na2_x1_5_sig:-1:1244 ps
+N:na2_x1_sig:-1:1316 ps
+N:na3_x1_2_sig:-1:1013 ps
+N:na3_x1_sig:-1:2187 ps
+N:nao22_x1_2_sig:-1:1538 ps
+N:nao22_x1_sig:-1:1571 ps
+N:nao2o22_x1_sig:-1:2185 ps
+N:no2_x1_10_sig:-1:2907 ps
+N:no2_x1_11_sig:-1:2142 ps
+N:no2_x1_12_sig:-1:2142 ps
+N:no2_x1_13_sig:-1:2684 ps
+N:no2_x1_14_sig:-1:1572 ps
+N:no2_x1_15_sig:-1:2148 ps
+N:no2_x1_16_sig:-1:2946 ps
+N:no2_x1_17_sig:-1:2140 ps
+N:no2_x1_18_sig:-1:2463 ps
+N:no2_x1_19_sig:-1:520 ps
+N:no2_x1_20_sig:-1:775 ps
+N:no2_x1_21_sig:-1:1337 ps
+N:no2_x1_22_sig:-1:1304 ps
+N:no2_x1_23_sig:-1:762 ps
+N:no2_x1_2_sig:-1:1892 ps
+N:no2_x1_3_sig:-1:1317 ps
+N:no2_x1_4_sig:-1:2954 ps
+N:no2_x1_5_sig:-1:2088 ps
+N:no2_x1_6_sig:-1:1382 ps
+N:no2_x1_7_sig:-1:2946 ps
+N:no2_x1_8_sig:-1:2140 ps
+N:no2_x1_9_sig:-1:2463 ps
+N:no2_x1_sig:-1:1574 ps
+N:no3_x1_2_sig:-1:2224 ps
+N:no3_x1_3_sig:-1:2480 ps
+N:no3_x1_4_sig:-1:1851 ps
+N:no3_x1_5_sig:-1:2742 ps
+N:no3_x1_6_sig:-1:2224 ps
+N:no3_x1_sig:-1:2742 ps
+N:noa22_x1_2_sig:-1:2514 ps
+N:noa22_x1_3_sig:-1:2158 ps
+N:noa22_x1_4_sig:-1:1857 ps
+N:noa22_x1_5_sig:-1:1848 ps
+N:noa22_x1_6_sig:-1:1857 ps
+N:noa22_x1_sig:-1:1848 ps
+N:noa2a22_x1_2_sig:-1:1580 ps
+N:noa2a22_x1_sig:-1:1580 ps
+N:noa2a2a23_x1_2_sig:-1:1051 ps
+N:noa2a2a23_x1_3_sig:-1:1051 ps
+N:noa2a2a23_x1_sig:-1:2703 ps
+N:not_aux0:-1:1009 ps
+N:not_aux1:-1:1519 ps
+N:not_aux10:-1:1076 ps
+N:not_aux11:-1:1197 ps
+N:not_aux12:-1:1171 ps
+N:not_aux14:-1:1038 ps
+N:not_aux15:-1:685 ps
+N:not_aux2:-1:1889 ps
+N:not_aux3:-1:1096 ps
+N:not_aux4:-1:1873 ps
+N:not_aux5:-1:1875 ps
+N:not_aux6:-1:1884 ps
+N:not_aux8:-1:1875 ps
+N:not_aux9:-1:1107 ps
+N:not_cnt 0:-1:648 ps
+N:not_cnt 1:-1:712 ps
+N:not_out_latch 0:-1:669 ps
+N:not_out_latch 1:-1:681 ps
+N:not_out_latch 2:-1:673 ps
+N:not_out_latch 3:-1:665 ps
+N:not_out_latch 4:-1:0 ps
+N:not_out_latch 5:-1:0 ps
+N:not_out_latch 6:-1:673 ps
+N:not_pause:-1:324 ps
+N:not_reset:-1:247 ps
+N:not_right:-1:295 ps
+N:not_shift_reg 1:-1:712 ps
+N:not_shift_reg 2:-1:711 ps
+N:not_shift_reg 3:-1:717 ps
+N:not_shift_reg 4:-1:693 ps
+N:not_shift_reg 5:-1:710 ps
+N:not_shift_reg 6:-1:677 ps
+N:nxr2_x1_sig:-1:1687 ps
+N:o2_x2_2_sig:-1:1901 ps
+N:o2_x2_3_sig:-1:2245 ps
+N:o2_x2_4_sig:-1:1897 ps
+N:o2_x2_5_sig:-1:2245 ps
+N:o2_x2_6_sig:-1:2264 ps
+N:o2_x2_sig:-1:2264 ps
+N:o3_x2_2_sig:-1:1645 ps
+N:o3_x2_3_sig:-1:1232 ps
+N:o3_x2_4_sig:-1:1219 ps
+N:o3_x2_sig:-1:2323 ps
+N:oa22_x2_sig:-1:2108 ps
+N:on12_x1_2_sig:-1:2293 ps
+N:on12_x1_3_sig:-1:2238 ps
+N:on12_x1_4_sig:-1:1266 ps
+N:on12_x1_5_sig:-1:1250 ps
+N:on12_x1_6_sig:-1:890 ps
+N:on12_x1_sig:-1:1585 ps
+N:out_latch 0:-1:515 ps
+N:out_latch 1:-1:515 ps
+N:out_latch 2:-1:515 ps
+N:out_latch 3:-1:527 ps
+N:out_latch 4:-1:522 ps
+N:out_latch 5:-1:514 ps
+N:out_latch 6:-1:515 ps
+N:out_latch 7:-1:520 ps
+N:pause:-1:0 ps
+N:q 0:-1:915 ps
+N:q 1:-1:915 ps
+N:q 2:-1:915 ps
+N:q 3:-1:927 ps
+N:q 4:-1:922 ps
+N:q 5:-1:914 ps
+N:q 6:-1:915 ps
+N:q 7:-1:920 ps
+N:reset:-1:0 ps
+N:restart_r:-1:505 ps
+N:right:-1:0 ps
+N:shift_reg 0:-1:531 ps
+N:shift_reg 1:-1:533 ps
+N:shift_reg 2:-1:567 ps
+N:shift_reg 3:-1:510 ps
+N:shift_reg 4:-1:554 ps
+N:shift_reg 5:-1:526 ps
+N:shift_reg 6:-1:516 ps
+N:shift_reg 7:-1:526 ps
+N:xr2_x1_2_sig:-1:1366 ps
+N:xr2_x1_sig:-1:1370 ps
+B:mbk_buf_not_cnt 0:-1:1068 ps
+B:mbk_buf_not_aux0:-1:1442 ps
+B:mbk_buf_cnt 0:-1:998 ps
+B:q_7_ins:-1:920 ps
+B:q_6_ins:-1:915 ps
+B:q_5_ins:-1:914 ps
+B:q_4_ins:-1:922 ps
+B:q_3_ins:-1:927 ps
+B:q_2_ins:-1:915 ps
+B:q_1_ins:-1:915 ps
+B:q_0_ins:-1:915 ps
+B:cycle_restart_ins:-1:905 ps
+B:shift_reg_7_ins:-1:526 ps
+B:ao22_x2_4_ins:-1:2101 ps
+B:a3_x2_5_ins:-1:1665 ps
+B:on12_x1_6_ins:-1:890 ps
+B:na2_x1_5_ins:-1:1244 ps
+B:shift_reg_6_ins:-1:516 ps
+B:a2_x2_2_ins:-1:1370 ps
+B:na3_x1_2_ins:-1:1013 ps
+B:na2_x1_4_ins:-1:734 ps
+B:na2_x1_3_ins:-1:734 ps
+B:ao22_x2_3_ins:-1:1038 ps
+B:shift_reg_5_ins:-1:526 ps
+B:ao22_x2_2_ins:-1:2123 ps
+B:a3_x2_4_ins:-1:1687 ps
+B:on12_x1_5_ins:-1:1250 ps
+B:on12_x1_4_ins:-1:1266 ps
+B:shift_reg_4_ins:-1:554 ps
+B:noa22_x1_6_ins:-1:1857 ps
+B:o3_x2_4_ins:-1:1219 ps
+B:no2_x1_23_ins:-1:762 ps
+B:noa2a22_x1_2_ins:-1:1580 ps
+B:inv_x2_5_ins:-1:1251 ps
+B:shift_reg_3_ins:-1:510 ps
+B:noa22_x1_5_ins:-1:1848 ps
+B:nao22_x1_2_ins:-1:1538 ps
+B:no2_x1_22_ins:-1:1304 ps
+B:nao22_x1_ins:-1:1571 ps
+B:no2_x1_21_ins:-1:1337 ps
+B:shift_reg_2_ins:-1:567 ps
+B:noa22_x1_4_ins:-1:1857 ps
+B:o3_x2_3_ins:-1:1232 ps
+B:no2_x1_20_ins:-1:775 ps
+B:noa2a22_x1_ins:-1:1580 ps
+B:inv_x2_4_ins:-1:1251 ps
+B:shift_reg_1_ins:-1:533 ps
+B:an12_x1_3_ins:-1:1262 ps
+B:noa2a2a23_x1_3_ins:-1:1051 ps
+B:no2_x1_19_ins:-1:520 ps
+B:shift_reg_0_ins:-1:531 ps
+B:an12_x1_2_ins:-1:1262 ps
+B:noa2a2a23_x1_2_ins:-1:1051 ps
+B:out_latch_7_ins:-1:520 ps
+B:a3_x2_3_ins:-1:2694 ps
+B:noa22_x1_3_ins:-1:2158 ps
+B:o2_x2_6_ins:-1:2264 ps
+B:oa22_x2_ins:-1:2108 ps
+B:o3_x2_2_ins:-1:1645 ps
+B:out_latch_6_ins:-1:515 ps
+B:no2_x1_16_ins:-1:2946 ps
+B:no3_x1_5_ins:-1:2742 ps
+B:no2_x1_18_ins:-1:2463 ps
+B:o2_x2_5_ins:-1:2245 ps
+B:no3_x1_6_ins:-1:2224 ps
+B:inv_x2_3_ins:-1:666 ps
+B:no2_x1_17_ins:-1:2140 ps
+B:out_latch_5_ins:-1:514 ps
+B:noa22_x1_2_ins:-1:2514 ps
+B:na3_x1_ins:-1:2187 ps
+B:on12_x1_3_ins:-1:2238 ps
+B:out_latch_4_ins:-1:522 ps
+B:no2_x1_13_ins:-1:2684 ps
+B:no3_x1_3_ins:-1:2480 ps
+B:no2_x1_15_ins:-1:2148 ps
+B:o2_x2_4_ins:-1:1897 ps
+B:no3_x1_4_ins:-1:1851 ps
+B:no2_x1_14_ins:-1:1572 ps
+B:an12_x1_ins:-1:2114 ps
+B:out_latch_3_ins:-1:527 ps
+B:no2_x1_10_ins:-1:2907 ps
+B:noa2a2a23_x1_ins:-1:2703 ps
+B:no2_x1_12_ins:-1:2142 ps
+B:no2_x1_11_ins:-1:2142 ps
+B:inv_x2_2_ins:-1:2033 ps
+B:out_latch_2_ins:-1:515 ps
+B:no2_x1_7_ins:-1:2946 ps
+B:no3_x1_ins:-1:2742 ps
+B:no2_x1_9_ins:-1:2463 ps
+B:o2_x2_3_ins:-1:2245 ps
+B:no3_x1_2_ins:-1:2224 ps
+B:no2_x1_8_ins:-1:2140 ps
+B:out_latch_1_ins:-1:515 ps
+B:ao22_x2_ins:-1:2708 ps
+B:a3_x2_2_ins:-1:2067 ps
+B:no2_x1_6_ins:-1:1382 ps
+B:na2_x1_2_ins:-1:1648 ps
+B:nao2o22_x1_ins:-1:2185 ps
+B:o2_x2_2_ins:-1:1901 ps
+B:out_latch_0_ins:-1:515 ps
+B:no2_x1_4_ins:32:2954 ps
+B:a3_x2_ins:32:2749 ps
+B:o3_x2_ins:32:2323 ps
+B:inv_x2_ins:-1:136 ps
+B:o2_x2_ins:-1:2264 ps
+B:on12_x1_2_ins:-1:2293 ps
+B:no2_x1_5_ins:-1:2088 ps
+B:cnt_2_ins:-1:537 ps
+B:noa22_x1_ins:-1:1848 ps
+B:on12_x1_ins:-1:1585 ps
+B:xr2_x1_2_ins:-1:1366 ps
+B:na2_x1_ins:-1:1316 ps
+B:cnt_1_ins:-1:536 ps
+B:no2_x1_2_ins:-1:1892 ps
+B:nxr2_x1_ins:-1:1687 ps
+B:no2_x1_3_ins:-1:1317 ps
+B:cnt_0_ins:-1:527 ps
+B:no2_x1_ins:-1:1574 ps
+B:xr2_x1_ins:-1:1370 ps
+B:restart_r_ins:-1:505 ps
+B:a2_x2_ins:-1:2221 ps
+B:aux1_ins:32:1354 ps
+B:aux7_ins:-1:931 ps
+B:aux13_ins:-1:915 ps
+B:aux16_ins:-1:301 ps
+B:not_right_ins:-1:295 ps
+B:not_pause_ins:-1:324 ps
+B:not_reset_ins:-1:247 ps
+B:not_cnt_0_ins:32:648 ps
+B:not_aux0_ins:32:1009 ps
+B:not_aux1_ins:32:1519 ps
+B:not_cnt_1_ins:-1:712 ps
+B:not_aux2_ins:-1:1889 ps
+B:not_aux3_ins:-1:1096 ps
+B:not_out_latch_0_ins:-1:669 ps
+B:not_aux4_ins:32:1873 ps
+B:not_shift_reg_1_ins:-1:712 ps
+B:not_aux11_ins:-1:1197 ps
+B:not_aux12_ins:-1:1171 ps
+B:not_out_latch_1_ins:-1:681 ps
+B:not_shift_reg_2_ins:-1:711 ps
+B:not_out_latch_2_ins:-1:673 ps
+B:not_aux5_ins:-1:1875 ps
+B:not_shift_reg_3_ins:-1:717 ps
+B:not_out_latch_3_ins:-1:665 ps
+B:not_aux6_ins:-1:1884 ps
+B:not_shift_reg_4_ins:-1:693 ps
+B:not_shift_reg_5_ins:-1:710 ps
+B:not_shift_reg_6_ins:-1:677 ps
+B:not_out_latch_6_ins:-1:673 ps
+B:not_aux8_ins:-1:1875 ps
+B:not_aux14_ins:-1:1038 ps
+B:not_aux15_ins:-1:685 ps
+B:not_aux9_ins:-1:1107 ps
+B:not_aux10_ins:-1:1076 ps
+C:cycle_restart:-1:905 ps
+C:q 0:-1:915 ps
+C:q 1:-1:915 ps
+C:q 2:-1:915 ps
+C:q 3:-1:927 ps
+C:q 4:-1:922 ps
+C:q 5:-1:914 ps
+C:q 6:-1:915 ps
+C:q 7:-1:920 ps
+C:a 0:-1:0 ps
+C:a 1:-1:0 ps
+C:a 2:-1:0 ps
+C:a 3:-1:0 ps
+C:a 4:-1:0 ps
+C:a 5:-1:0 ps
+C:a 6:-1:0 ps
+C:a 7:-1:0 ps
+C:right:-1:0 ps
+C:pause:-1:0 ps
+C:reset:-1:0 ps
+C:clk:-1:0 ps
+P:cnt 0:cnt 0:not_cnt_0_ins:32:1076 ps
+P:not_cnt_0_ins:not_cnt 0:not_aux0_ins:32:1076 ps
+P:not_aux0_ins:not_aux0:aux1_ins:32:1076 ps
+P:aux1_ins:aux1:not_aux1_ins:32:1076 ps
+P:not_aux1_ins:not_aux1:not_aux4_ins:32:1076 ps
+P:not_aux4_ins:not_aux4:o3_x2_ins:32:1076 ps
+P:o3_x2_ins:o3_x2_sig:a3_x2_ins:32:1076 ps
+P:a3_x2_ins:a3_x2_sig:no2_x1_4_ins:32:1076 ps
+P:no2_x1_4_ins:no2_x1_4_sig:out_latch_0_ins:32:1076 ps
