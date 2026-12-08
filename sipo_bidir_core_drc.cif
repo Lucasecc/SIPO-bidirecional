@@ -1,0 +1,12 @@
+(rds to CIF driver cvs version $Revision: 1.1.1.1 $
+technology /usr/alliance/etc/cmos.rds
+Mon Dec  7 22:00:52 2026
+sipo_bidir_core_drc
+magic);
+
+DS1 50 2;
+9 sipo_bidir_core_drc;
+DF;
+
+C1;
+E 

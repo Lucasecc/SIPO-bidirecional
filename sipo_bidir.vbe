@@ -1,0 +1,60 @@
+-- Descricao Comportamental Alliance (.vbe)
+-- Conversor SIPO Bidirecional de 8 bits com Latch de Saida, PAUSE e RESET sincronos
+
+ENTITY sipo_bidir IS
+PORT (
+    clk           : IN  BIT;
+    reset         : IN  BIT;
+    pause         : IN  BIT;
+    right         : IN  BIT;
+    a             : IN  BIT_VECTOR(7 DOWNTO 0);
+    q             : OUT BIT_VECTOR(7 DOWNTO 0);
+    cycle_restart : OUT BIT;
+    vdd           : IN  BIT;
+    vss           : IN  BIT
+);
+END sipo_bidir;
+
+ARCHITECTURE VBE OF sipo_bidir IS
+    SIGNAL shift_reg : REG_VECTOR(7 DOWNTO 0) REGISTER;
+    SIGNAL out_latch : REG_VECTOR(7 DOWNTO 0) REGISTER;
+    SIGNAL cnt       : REG_VECTOR(2 DOWNTO 0) REGISTER;
+    SIGNAL restart_r : REG_BIT REGISTER;
+    SIGNAL next_shift: BIT_VECTOR(7 DOWNTO 0);
+    SIGNAL next_cnt  : BIT_VECTOR(2 DOWNTO 0);
+BEGIN
+    -- Logica combinacional do proximo valor do registrador de deslocamento
+    next_shift <= (a(7) & shift_reg(7 DOWNTO 1)) WHEN (right = '1') ELSE
+                  (shift_reg(6 DOWNTO 0) & a(0));
+
+    -- Logica combinacional do contador de 8 ciclos (0 a 7)
+    next_cnt(0) <= NOT cnt(0);
+    next_cnt(1) <= cnt(1) XOR cnt(0);
+    next_cnt(2) <= cnt(2) XOR (cnt(1) AND cnt(0));
+
+    -- Atualizacao sincrona dos registradores (bordas de subida de clk)
+    REG_BLOCK : BLOCK (clk = '1' AND NOT clk'STABLE)
+    BEGIN
+        shift_reg <= GUARDED B"00000000" WHEN (reset = '1') ELSE
+                     shift_reg   WHEN (pause = '1') ELSE
+                     next_shift;
+
+        cnt <= GUARDED B"000"    WHEN (reset = '1') ELSE
+               cnt         WHEN (pause = '1') ELSE
+               next_cnt;
+
+        out_latch <= GUARDED B"00000000" WHEN (reset = '1') ELSE
+                     out_latch   WHEN (pause = '1') ELSE
+                     next_shift  WHEN (cnt = B"111") ELSE
+                     out_latch;
+
+        restart_r <= GUARDED '0' WHEN (reset = '1') ELSE
+                     '0'         WHEN (pause = '1') ELSE
+                     '1'         WHEN (cnt = B"111") ELSE
+                     '0';
+    END BLOCK REG_BLOCK;
+
+    q             <= out_latch;
+    cycle_restart <= restart_r;
+
+END VBE;
