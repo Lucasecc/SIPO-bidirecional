@@ -1,0 +1,193 @@
+-- VHDL data flow description generated from `sipo_bidir_opt`
+--		date : Mon Dec  7 21:37:54 2026
+
+
+-- Entity Declaration
+
+ENTITY sipo_bidir_opt IS
+  PORT (
+  clk : in BIT;	-- clk
+  reset : in BIT;	-- reset
+  pause : in BIT;	-- pause
+  right : in BIT;	-- right
+  a : in bit_vector(7 DOWNTO 0) ;	-- a
+  q : out bit_vector(7 DOWNTO 0) ;	-- q
+  cycle_restart : out BIT;	-- cycle_restart
+  vdd : in BIT;	-- vdd
+  vss : in BIT	-- vss
+  );
+END sipo_bidir_opt;
+
+
+-- Architecture Declaration
+
+ARCHITECTURE behaviour_data_flow OF sipo_bidir_opt IS
+  SIGNAL shift_reg : REG_VECTOR(7 DOWNTO 0) REGISTER;	-- shift_reg
+  SIGNAL out_latch : REG_VECTOR(7 DOWNTO 0) REGISTER;	-- out_latch
+  SIGNAL cnt : REG_VECTOR(2 DOWNTO 0) REGISTER;	-- cnt
+  SIGNAL restart_r : REG_BIT REGISTER;	-- restart_r
+  SIGNAL aux0 : BIT;		-- aux0
+  SIGNAL aux1 : BIT;		-- aux1
+  SIGNAL aux2 : BIT;		-- aux2
+  SIGNAL aux3 : BIT;		-- aux3
+  SIGNAL aux4 : BIT;		-- aux4
+  SIGNAL aux5 : BIT;		-- aux5
+  SIGNAL aux6 : BIT;		-- aux6
+  SIGNAL aux7 : BIT;		-- aux7
+  SIGNAL aux8 : BIT;		-- aux8
+  SIGNAL aux9 : BIT;		-- aux9
+  SIGNAL aux10 : BIT;		-- aux10
+  SIGNAL aux11 : BIT;		-- aux11
+  SIGNAL aux12 : BIT;		-- aux12
+  SIGNAL aux13 : BIT;		-- aux13
+  SIGNAL aux14 : BIT;		-- aux14
+  SIGNAL aux15 : BIT;		-- aux15
+  SIGNAL aux16 : BIT;		-- aux16
+
+BEGIN
+  aux16 <= (NOT(pause) AND NOT(right));
+  aux15 <= NOT(NOT(pause) AND right);
+  aux14 <= (right OR shift_reg(6));
+  aux13 <= (NOT(right) OR shift_reg(6));
+  aux12 <= (cnt(1) AND NOT(right));
+  aux11 <= (cnt(1) AND right);
+  aux10 <= (NOT(pause) OR shift_reg(3));
+  aux9 <= (NOT(pause) AND shift_reg(3));
+  aux8 <= (aux1 OR out_latch(6));
+  aux7 <= (shift_reg(4) OR right);
+  aux6 <= (aux1 OR out_latch(3));
+  aux5 <= (aux1 OR out_latch(2));
+  aux4 <= (aux1 OR out_latch(0));
+  aux3 <= NOT(pause OR NOT(cnt(1)));
+  aux2 <= NOT(aux1 AND cnt(1));
+  aux1 <= (aux0 AND NOT(pause));
+  aux0 <= (cnt(0) AND cnt(2));
+  label0 : BLOCK ((NOT((clk'STABLE)) AND clk) = '1')
+  BEGIN
+    restart_r <= GUARDED (NOT(aux2) AND NOT(reset));
+  END BLOCK label0;
+  label1 : BLOCK ((NOT((clk'STABLE)) AND clk) = '1')
+  BEGIN
+    cnt (0) <= GUARDED (NOT(cnt(0) XOR pause) AND NOT(reset));
+  END BLOCK label1;
+  label2 : BLOCK ((NOT((clk'STABLE)) AND clk) = '1')
+  BEGIN
+    cnt (1) <= GUARDED (((cnt(0) AND NOT(pause)) XOR cnt(1)) AND NOT(
+reset));
+  END BLOCK label2;
+  label3 : BLOCK ((NOT((clk'STABLE)) AND clk) = '1')
+  BEGIN
+    cnt (2) <= GUARDED ((((cnt(0) XOR cnt(2)) AND aux3) OR (cnt(2) AND 
+NOT(aux3))) AND NOT(reset));
+  END BLOCK label3;
+  label4 : BLOCK ((NOT((clk'STABLE)) AND clk) = '1')
+  BEGIN
+    out_latch (0) <= GUARDED (((aux2 AND out_latch(0)) OR (aux4 AND 
+shift_reg(1) AND aux11) OR (aux4 AND a(0) AND aux12)) AND NOT
+(reset));
+  END BLOCK label4;
+  label5 : BLOCK ((NOT((clk'STABLE)) AND clk) = '1')
+  BEGIN
+    out_latch (1) <= GUARDED (((aux2 AND out_latch(1)) OR (aux1 AND 
+shift_reg(2) AND aux11) OR ((aux0 OR out_latch(1)) AND 
+shift_reg(0) AND NOT(pause) AND aux12)) AND NOT(reset));
+  END BLOCK label5;
+  label6 : BLOCK ((NOT((clk'STABLE)) AND clk) = '1')
+  BEGIN
+    out_latch (2) <= GUARDED (((aux2 AND out_latch(2)) OR (aux5 AND 
+shift_reg(3) AND aux11) OR (aux5 AND shift_reg(1) AND aux12))
+ AND NOT(reset));
+  END BLOCK label6;
+  label7 : BLOCK ((NOT((clk'STABLE)) AND clk) = '1')
+  BEGIN
+    out_latch (3) <= GUARDED (((aux2 AND out_latch(3)) OR (aux6 AND 
+shift_reg(4) AND aux11) OR (aux6 AND shift_reg(2) AND aux12))
+ AND NOT(reset));
+  END BLOCK label7;
+  label8 : BLOCK ((NOT((clk'STABLE)) AND clk) = '1')
+  BEGIN
+    out_latch (4) <= GUARDED (((aux2 AND out_latch(4)) OR ((aux1 OR 
+out_latch(4)) AND shift_reg(5) AND aux11) OR (aux1 AND 
+shift_reg(3) AND aux12)) AND NOT(reset));
+  END BLOCK label8;
+  label9 : BLOCK ((NOT((clk'STABLE)) AND clk) = '1')
+  BEGIN
+    out_latch (5) <= GUARDED (((aux2 AND out_latch(5)) OR (aux13 AND aux7 AND 
+NOT(aux2))) AND NOT(reset));
+  END BLOCK label9;
+  label10 : BLOCK ((NOT((clk'STABLE)) AND clk) = '1')
+  BEGIN
+    out_latch (6) <= GUARDED (((aux2 AND out_latch(6)) OR (aux8 AND 
+shift_reg(7) AND aux11) OR (aux8 AND shift_reg(5) AND aux12))
+ AND NOT(reset));
+  END BLOCK label10;
+  label11 : BLOCK ((NOT((clk'STABLE)) AND clk) = '1')
+  BEGIN
+    out_latch (7) <= GUARDED ((aux2 OR aux14) AND ((NOT(aux0) AND out_latch(7)
+) OR a(7) OR pause OR NOT(aux11)) AND (NOT(aux2) 
+OR out_latch(7)) AND NOT(reset));
+  END BLOCK label11;
+  label12 : BLOCK ((NOT((clk'STABLE)) AND clk) = '1')
+  BEGIN
+    shift_reg (0) <= GUARDED (((shift_reg(0) AND pause) OR (shift_reg(1) AND 
+NOT(aux15)) OR (a(0) AND aux16)) AND NOT(reset));
+  END BLOCK label12;
+  label13 : BLOCK ((NOT((clk'STABLE)) AND clk) = '1')
+  BEGIN
+    shift_reg (1) <= GUARDED (((shift_reg(1) AND pause) OR (NOT(pause) AND 
+shift_reg(2) AND right) OR (shift_reg(0) AND aux16)) AND NOT(
+reset));
+  END BLOCK label13;
+  label14 : BLOCK ((NOT((clk'STABLE)) AND clk) = '1')
+  BEGIN
+    shift_reg (2) <= GUARDED (((pause AND shift_reg(2)) OR (aux9 AND right) OR
+ (shift_reg(1) AND (NOT(pause) OR shift_reg(2)) 
+AND NOT(right))) AND NOT(reset));
+  END BLOCK label14;
+  label15 : BLOCK ((NOT((clk'STABLE)) AND clk) = '1')
+  BEGIN
+    shift_reg (3) <= GUARDED (((aux10 AND (pause OR shift_reg(4)) AND right) 
+OR (aux10 AND (pause OR shift_reg(2)) AND NOT(right
+))) AND NOT(reset));
+  END BLOCK label15;
+  label16 : BLOCK ((NOT((clk'STABLE)) AND clk) = '1')
+  BEGIN
+    shift_reg (4) <= GUARDED (((pause AND shift_reg(4)) OR (shift_reg(5) AND (
+NOT(pause) OR shift_reg(4)) AND right) OR (aux9 AND 
+NOT(right))) AND NOT(reset));
+  END BLOCK label16;
+  label17 : BLOCK ((NOT((clk'STABLE)) AND clk) = '1')
+  BEGIN
+    shift_reg (5) <= GUARDED ((pause OR aux13) AND (pause OR aux7) AND (
+shift_reg(5) OR NOT(pause)) AND NOT(reset));
+  END BLOCK label17;
+  label18 : BLOCK ((NOT((clk'STABLE)) AND clk) = '1')
+  BEGIN
+    shift_reg (6) <= GUARDED ((NOT(pause) OR shift_reg(6)) AND (pause OR (
+shift_reg(7) AND right) OR (shift_reg(5) AND NOT(right))) AND
+ NOT(reset));
+  END BLOCK label18;
+  label19 : BLOCK ((NOT((clk'STABLE)) AND clk) = '1')
+  BEGIN
+    shift_reg (7) <= GUARDED ((pause OR aux14) AND (a(7) OR aux15) AND (
+shift_reg(7) OR NOT(pause)) AND NOT(reset));
+  END BLOCK label19;
+
+cycle_restart <= restart_r;
+
+q (0) <= out_latch(0);
+
+q (1) <= out_latch(1);
+
+q (2) <= out_latch(2);
+
+q (3) <= out_latch(3);
+
+q (4) <= out_latch(4);
+
+q (5) <= out_latch(5);
+
+q (6) <= out_latch(6);
+
+q (7) <= out_latch(7);
+END;
